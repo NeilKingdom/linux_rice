@@ -1,7 +1,16 @@
 #!/bin/sh
 
+# Set keyboard repeat delay/rate
+xset r rate 200 45
+
+# Disable monitor power-saving i.e., sleep
+xset s off; xset -dpms
+
+# Enable numlock at boot
+numlockx on
+
 # Start D-Bus message bus daemon
-dbus-daemon --session --nofork --nopidfile --address="unix:path=$XDG_RUNTIME_DIR/bus" &
+[ -z "$DBUS_SESSION_BUS_ADDRESS" ] && eval "$(dbus-launch --sh-syntax --exit-with-session)"
 
 # Load xresources
 [ -f "$XDG_CONFIG_HOME/X11/xresources" ] && xrdb -load "$XDG_CONFIG_HOME/X11/xresources"
@@ -14,22 +23,13 @@ dbus-daemon --session --nofork --nopidfile --address="unix:path=$XDG_RUNTIME_DIR
 #
 # feh: Written in C. Primarily an image viewer, but has support for displaying
 #      images in the background which is equivallent to setting a wallpaper.
-feh -z "$HOME/images/bkgnds" --bg-fill --no-fehbg &
+feh -z "$HOME/images/bkgnds" --bg-fill --no-fehbg
 
 # Start Picom compositor (primarily manages window transparency)
 picom -b
 
-# Sync Real Time Clock (RTC) with NTP server
-chronyc trimrtc &
-
-# Enable numlock at boot
-numlockx &
-
 # Logitech device manager
 solaar -w hide &
-
-# Set autorepeat delay and the repeat rate for key presses
-xset r rate 200 45 &
 
 # NOTE: I'm using pipewire instead of pulseaudio. The ONLY way I could get this
 # to work in Artix was to add the following two lines in my pipewire.conf
@@ -49,7 +49,7 @@ dunst &
 dwmblocks &
 
 # Launch browser
-! [ -z "$BROWSER" ] && sh -c "$BROWSER" &
+[ -n "$BROWSER" ] && sh -c "$BROWSER" &
 
 # Start DWM (MUST be last command)
 exec dwm
