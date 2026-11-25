@@ -10,7 +10,7 @@ xset s off; xset -dpms
 numlockx on
 
 # Start D-Bus message bus daemon
-[ -z "$DBUS_SESSION_BUS_ADDRESS" ] && eval "$(dbus-launch --sh-syntax --exit-with-session)"
+dbus-daemon --session --nofork --nopidfile --address="unix:path=$XDG_RUNTIME_DIR/bus" &
 
 # Load xresources
 [ -f "$XDG_CONFIG_HOME/X11/xresources" ] && xrdb -load "$XDG_CONFIG_HOME/X11/xresources"
