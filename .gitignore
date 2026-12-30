@@ -10,7 +10,6 @@
 !.config/feh/themes
 !.config/fontconfig/fonts.conf
 !.config/htop/htoprc
-!.config/isync/mbsyncrc
 !.config/latexmk/latexmkrc
 !.config/lf/cleaner
 !.config/lf/lfrc

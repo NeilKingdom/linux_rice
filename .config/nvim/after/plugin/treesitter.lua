@@ -19,7 +19,7 @@ require('nvim-treesitter.configs').setup({
     sync_install = false,
     -- Automatically request permission to install missing parsers when entering buffer
     auto_install = true,
-    indent = { enable = true },
+    indent = { enable = false },
     highlight = {
         enable = true,
         additional_vim_regex_highlighting = false,
